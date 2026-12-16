@@ -109,3 +109,20 @@ details.ans .src{font-size:13.5px;margin-top:8px}
   .strike::after{transform-origin:left;animation:pencil .5s ease-out .6s both}
   @keyframes pencil{from{transform:rotate(-4deg) scaleX(0)}to{transform:rotate(-4deg) scaleX(1)}}
 }
+
+/* Guides (site/blog/) */
+.article{max-width:42em;padding:40px 0 56px}
+.article .kicker{font-size:14px;color:var(--graphite);margin:0 0 10px}
+.article h1{font-size:clamp(30px,4.4vw,46px);max-width:none}
+.article h2{margin-top:36px}
+.article ol,.article ul{padding-left:1.3em;margin:0 0 16px}
+.article li{margin-bottom:8px}
+.article .note{font-size:15px;color:var(--graphite);font-style:italic}
+.article .cta{border:2px solid var(--ink);background:var(--sheet);padding:20px 22px;margin:28px 0}
+.article .cta h2{margin-top:0}
+.article .sources{font-size:15px;color:var(--graphite);border-top:1px solid var(--rule);margin-top:36px;padding-top:16px}
+.article .sources a{word-break:break-word}
+.article .also{border-top:1px solid var(--rule);margin-top:28px;padding-top:16px}
+.guides{list-style:none;padding:0}
+.guides li{border-bottom:1px solid var(--rule-soft);padding:16px 0}
+.guides a{font-weight:700;font-size:19px}
