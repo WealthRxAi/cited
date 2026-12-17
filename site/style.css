@@ -120,9 +120,15 @@ details.ans .src{font-size:13.5px;margin-top:8px}
 .article .note{font-size:15px;color:var(--graphite);font-style:italic}
 .article .cta{border:2px solid var(--ink);background:var(--sheet);padding:20px 22px;margin:28px 0}
 .article .cta h2{margin-top:0}
+.article .cta h2,.article .cta p{color:var(--ink)}
+.article .cta .btn{background:var(--ink);color:#fff}
+.article .cta .btn:hover{background:var(--graphite)}
 .article .sources{font-size:15px;color:var(--graphite);border-top:1px solid var(--rule);margin-top:36px;padding-top:16px}
 .article .sources a{word-break:break-word}
 .article .also{border-top:1px solid var(--rule);margin-top:28px;padding-top:16px}
+.article pre.code{background:var(--sheet);border:1.5px solid var(--ink);padding:12px 16px;margin:0 0 16px;overflow-x:auto;font-size:15px;line-height:1.5}
+.article pre.code code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.article .sources h3{margin:0 0 8px;font-size:17px}
 .guides{list-style:none;padding:0}
 .guides li{border-bottom:1px solid var(--rule-soft);padding:16px 0}
 .guides a{font-weight:700;font-size:19px}
