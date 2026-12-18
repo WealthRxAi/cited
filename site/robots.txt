@@ -1,0 +1,11 @@
+# Cited wants AI assistants and search engines to read every public page.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://cited.llcreativityllc.com/sitemap.xml

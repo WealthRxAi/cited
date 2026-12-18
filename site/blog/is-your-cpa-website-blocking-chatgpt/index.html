@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Your CPA Firm's Website Blocking ChatGPT? 2-Min Check</title>
+<meta name="description" content="Many firm websites turn away ChatGPT without knowing it. Check your robots.txt and firewall in two minutes, and see what to allow so AI can find your firm.">
+<link rel="canonical" href="https://cited.llcreativityllc.com/blog/is-your-cpa-website-blocking-chatgpt/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is Your CPA Firm's Website Blocking ChatGPT? 2-Min Check">
+<meta property="og:description" content="Many firm websites turn away ChatGPT without knowing it. Check your robots.txt and firewall in two minutes, and see what to allow so AI can find your firm.">
+<meta property="og:url" content="https://cited.llcreativityllc.com/blog/is-your-cpa-website-blocking-chatgpt/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Is Your CPA Firm's Website Blocking ChatGPT's Agents? A 2-Minute Check", "description": "Many firm websites turn away ChatGPT without knowing it. Check your robots.txt and firewall in two minutes, and see what to allow so AI can find your firm.", "mainEntityOfPage": "https://cited.llcreativityllc.com/blog/is-your-cpa-website-blocking-chatgpt/", "datePublished": "2026-12-17", "author": {"@type": "Organization", "name": "Cited by LLCreativity LLC"}, "publisher": {"@type": "Organization", "name": "LLCreativity LLC"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../">Cited<span>AI visibility reports</span></a>
+    <nav><a href="../">Guides</a><a href="../../">For CPA firms</a><a href="../../jewelers.html">For jewelers</a></nav>
+  </header>
+  <article class="article">
+    <p class="kicker">Guide for CPA firms · <a href="../">All guides</a></p>
+    <h1>Is Your CPA Firm's Website Blocking ChatGPT's Agents? A 2-Minute Check</h1>
+    <p>On December 16, OpenAI said the 1,000 biggest websites now block its ChatGPT agents less than half as often as they did a few weeks earlier. Glen Coates, who runs OpenAI's app platform, told Bloomberg that much of the blocking was a leftover from years of anti-bot software.</p>
+    <p>That story is about Amazon-sized sites. The same thing happens on small firm websites, and nobody there is working on it. A security plugin, a hosting default or a line your web person copied years ago can quietly tell ChatGPT to stay out. When a prospect asks an AI assistant "Who's a good CPA in Tampa for a small construction company?", a site the assistant can't read is a site it can't quote.</p>
+    <p>Here is how to check yours in about two minutes, no technical skills needed.</p>
+
+    <h2>Step 1 (60 seconds): read your robots.txt</h2>
+    <p>Every website can publish a short file that tells automated visitors where they may go. Type your address followed by <strong>/robots.txt</strong> into a browser, for example <em>yourfirm.com/robots.txt</em>, and look for these names:</p>
+    <ul>
+      <li><strong>OAI-SearchBot</strong>: OpenAI's search crawler. It decides whether your site can appear in ChatGPT's search answers. <strong>This is the one that matters most.</strong> It should not be disallowed.</li>
+      <li><strong>ChatGPT-User</strong>: visits a page when a ChatGPT user asks about it. OpenAI says robots.txt rules may not apply to it, because a person started the visit.</li>
+      <li><strong>GPTBot</strong>: collects pages that may be used to train OpenAI's future models. Blocking it is a fair choice if you don't want your content used for training, and it does not remove you from ChatGPT search.</li>
+    </ul>
+    <p>What you're looking for is a block like this:</p>
+    <pre class="code"><code>User-agent: OAI-SearchBot
+Disallow: /</code></pre>
+    <p>or a blanket rule that shuts out everything:</p>
+    <pre class="code"><code>User-agent: *
+Disallow: /</code></pre>
+    <p>If you see either one, ChatGPT search has been told to stay away from your whole site. If the page is blank, says "not found", or only lists a few private folders like /wp-admin/, you're fine on this step.</p>
+    <p><strong>The safe setup for most firms</strong> (your web person can paste this in):</p>
+    <pre class="code"><code>User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: *
+Allow: /</code></pre>
+    <p>That keeps your firm eligible for ChatGPT search while opting out of model training. If you're happy to allow training too, change the GPTBot line to <em>Allow: /</em>. OpenAI says it can take about 24 hours for its search to notice a robots.txt change.</p>
+
+    <h2>Step 2 (60 seconds): check the firewall nobody told you about</h2>
+    <p>robots.txt is only a request. Many blocks happen one level down, in your hosting company's or security service's bot settings, and they don't show up in any file you can read.</p>
+    <ul>
+      <li><strong>Cloudflare:</strong> Cloudflare blocks AI crawlers by default on many newer sites. Ask whoever manages your site to open <em>Security → Bots</em> and confirm AI crawlers aren't set to "Block". Security services can tell OpenAI's real crawlers apart from imitators, so you can let the real thing in without opening the door to scrapers.</li>
+      <li><strong>WordPress security plugins</strong> (Wordfence and similar) and "bot fight" settings at your host can return a challenge page to anything that isn't a normal browser. Ask: "Do we block or challenge AI crawlers or OpenAI's user agents?"</li>
+      <li><strong>Quick test:</strong> in ChatGPT with search on, ask "What does [your firm name] in [town] say about its services on its website?" If it can't describe your own services page, something is in the way.</li>
+    </ul>
+
+    <h2>Why a CPA firm should care</h2>
+    <p>Business owners increasingly ask an AI assistant who to hire instead of scrolling search results. The assistant answers with two or three names and a reason for each. It builds that answer from pages it can read and trust. If your site turns it away, the assistant falls back on directories, review sites and your competitors' pages, and the firm it describes may not be yours.</p>
+    <p>Being readable is step one. Being worth quoting is step two: clear pages about who you serve and where, plain answers to the questions prospects actually ask, a complete Google Business Profile, and schema markup. Our earlier guide, <a href="../does-chatgpt-recommend-your-cpa-firm/"><em>Does ChatGPT Recommend Your CPA Firm?</em></a>, walks through those fixes.</p>
+
+    <div class="cta">
+      <h2>Want to see what ChatGPT says about your firm?</h2>
+      <p>Cited runs the check for free: six questions a real prospect would ask, each asked twice by an AI assistant with live web search, and shows you which firms get named instead of yours. It takes about a minute. If you'd rather not do the fixes yourself, the $297 fix pack gives you the finished About section, Google Business Profile description, eight FAQ answers, schema markup and a brief for your web person, with a re-check at 45 days.</p>
+      <a class="btn" href="../../#check">Run the free check →</a>
+    </div>
+    <p class="note">AI answers are a snapshot, not a ranking: they vary by question, wording and day. Cited does not change your website or contact anyone on your behalf.</p>
+
+    <div class="sources">
+      <h3>Sources</h3>
+      <ul>
+        <li>OpenAI, Overview of OpenAI Crawlers (user agents and robots.txt): <a href="https://developers.openai.com/api/docs/bots" rel="noopener">developers.openai.com/api/docs/bots</a></li>
+        <li>The Next Web, "OpenAI says big websites now block its ChatGPT agents half as often", Dec 16, 2026: <a href="https://thenextweb.com/news/openai-chatgpt-agents-website-bot-blocking-halved" rel="noopener">thenextweb.com</a></li>
+        <li>Quartz, "OpenAI cuts AI agent website blocks by more than half", Dec 16, 2026: <a href="https://qz.com/openai-ai-agent-website-blocks-cut-half-121626" rel="noopener">qz.com</a></li>
+        <li>MLQ, "OpenAI says top websites cut ChatGPT agent blocking by over half": <a href="https://mlq.ai/news/openai-says-top-websites-cut-chatgpt-agent-blocking-by-over-half/" rel="noopener">mlq.ai</a></li>
+      </ul>
+    </div>
+    <p class="also">Jewelers: the same two checks apply to your store's site. Then read → <a href="../does-chatgpt-recommend-your-jewelry-store/">Does ChatGPT recommend your jewelry store? How to check in 10 minutes</a></p>
+  </article>
+  <footer class="bottom">
+    <p>Cited is made by LLCreativity LLC · 11185 Egeria Dr, Odessa, FL 33556 · <a href="mailto:salman@llcreativityllc.com">salman@llcreativityllc.com</a></p>
+  </footer>
+</div>
+</body>
+</html>
