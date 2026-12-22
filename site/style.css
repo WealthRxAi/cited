@@ -129,6 +129,12 @@ details.ans .src{font-size:13.5px;margin-top:8px}
 .article pre.code{background:var(--sheet);border:1.5px solid var(--ink);padding:12px 16px;margin:0 0 16px;overflow-x:auto;font-size:15px;line-height:1.5}
 .article pre.code code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .article .sources h3{margin:0 0 8px;font-size:17px}
+.article .template{position:relative;background:var(--sheet);border:1.5px solid var(--ink);padding:14px 18px;margin:0 0 16px}
+.article .template p{margin:0}
+.article .template.example{border-style:dashed;border-color:var(--graphite)}
+.article .template button{margin-top:12px;font:inherit;font-size:14px;font-weight:600;background:var(--ink);color:#fff;border:0;border-radius:3px;padding:6px 12px;cursor:pointer}
+.article .template button:hover{background:var(--graphite)}
+.article .template button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .guides{list-style:none;padding:0}
 .guides li{border-bottom:1px solid var(--rule-soft);padding:16px 0}
 .guides a{font-weight:700;font-size:19px}
