@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cited — does AI recommend your CPA firm?</title>
-<meta name="description" content="Free check: we ask an AI assistant the six questions your prospects ask about accountants in your town, twice each, and show you which firms it names instead of you.">
+<title>Cited: does AI recommend your business?</title>
+<meta name="description" content="Free check: we ask an AI assistant the six questions your customers ask, twice each, and show you which local businesses it names instead of yours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -19,72 +19,91 @@
 
   <div class="hero">
     <div>
-      <h1>When someone asks AI for a CPA in your town, does it say your name?</h1>
-      <p class="lede">Your next client may never search Google. They'll ask ChatGPT or another assistant who to hire. We put the six questions your prospects ask to an AI assistant with live web search, twice each, and show you which firms it recommends instead of yours. Free, in about a minute.</p>
+      <h1>When someone asks AI who to go to in your town, does it say you?</h1>
+      <p class="lede">We ask an AI assistant the six questions your customers ask, twice each. You see who it recommends, whether that includes you, and which websites it used to decide. Free, in about a minute.</p>
 
       <form class="check" id="check" novalidate>
-        <div class="full"><label for="firm">Firm name</label><input id="firm" name="firm_name" autocomplete="organization" required></div>
+        <div class="full"><label for="firm">Business name</label><input id="firm" name="firm_name" autocomplete="organization" required></div>
+        <div class="full"><label for="category">What kind of business is it?</label><input id="category" name="category" list="types" maxlength="60" placeholder="Dentist, plumber, wedding venue…" required><datalist id="types"><option value="Dentist"><option value="Med spa"><option value="HVAC company"><option value="Plumber"><option value="Electrician"><option value="Roofer"><option value="Personal injury lawyer"><option value="Family lawyer"><option value="Real estate agent"><option value="Veterinarian"><option value="Physical therapist"><option value="Chiropractor"><option value="Auto repair shop"><option value="Wedding venue"><option value="Wedding photographer"><option value="Landscaper"><option value="Pool builder"><option value="Kitchen remodeler"><option value="Moving company"><option value="Pest control company"><option value="Gym"><option value="Hair salon"><option value="Daycare"><option value="Senior care agency"><option value="Jewelry store"><option value="CPA firm"></datalist></div>
         <div class="two"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required></div>
-        <div><label for="state">State</label><select id="state" name="state" required><option value="">—</option></select></div>
-        <div class="full"><label for="vertical">What kind of practice are you?</label>
-          <select id="vertical" name="vertical"><option value="cpa">CPA firm</option><option value="tax_prep">Tax preparer or enrolled agent</option></select></div>
-        <div class="full"><label for="website">Website <small>(optional) We check whether the AI links to or quotes your site.</small></label><input id="website" name="website" inputmode="url" placeholder="yourfirm.com"></div>
-        <div class="full"><label for="email">Email <small>(optional, we'll send you the report)</small></label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div><label for="state">State</label><select id="state" name="state" required><option value="">State</option></select></div>
+        <div class="full"><label for="website">Website <small>(optional, to see if AI uses your site)</small></label><input id="website" name="website" inputmode="url" placeholder="yourbusiness.com"></div>
+        <div class="full"><label for="email">Email <small>(we send the report here)</small></label><input id="email" name="email" type="email" autocomplete="email" required></div>
         <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-        <div class="full"><button class="btn" type="submit">Check my firm</button></div>
+        <div class="full"><button class="btn" type="submit">Check my business</button></div>
       </form>
       <p class="status" id="status" aria-live="polite"></p>
     </div>
 
-    <figure class="ledger" style="margin:0" aria-label="Example report ledger">
+    <figure class="ledger" style="margin:0" aria-label="Example report">
       <table>
-        <thead><tr><th>What a prospect asked</th><th>Your firm</th></tr></thead>
+        <thead><tr><th>What a customer asked</th><th>You</th></tr></thead>
         <tbody>
-          <tr><td><div class="q">Best CPA firms in Brandon, FL?</div><div class="named">Named: Harbor Lane CPA, Ortega &amp; Kim, <span class="strike">your firm</span></div></td><td class="mark yes" aria-label="named in 1 of 2">1 of 2</td></tr>
-          <tr><td><div class="q">Accountant for my small business in Brandon?</div><div class="named">Named: Harbor Lane CPA, Mesa Tax Group, Ortega &amp; Kim</div></td><td class="mark no" aria-label="named in 0 of 2">0 of 2</td></tr>
-          <tr><td><div class="q">Tax preparer for a self-employed person?</div><div class="named">Named: Mesa Tax Group, a national chain</div></td><td class="mark no" aria-label="named in 0 of 2">0 of 2</td></tr>
-          <tr><td><div class="q">Who do I call about an IRS letter?</div><div class="named">Named: Ortega &amp; Kim, Harbor Lane CPA</div></td><td class="mark no" aria-label="named in 0 of 2">0 of 2</td></tr>
-          <tr><td><div class="q">CPA firm good at small business tax planning?</div><div class="named">Named: Harbor Lane CPA, Ortega &amp; Kim</div></td><td class="mark no" aria-label="named in 0 of 2">0 of 2</td></tr>
-          <tr><td><div class="q">Accounting firm for a growing company?</div><div class="named">Named: Mesa Tax Group, a national chain</div></td><td class="mark no" aria-label="named in 0 of 2">0 of 2</td></tr>
+          <tr><td><div class="q">Best dentist in Brandon, FL?</div><div class="named">Named: Harbor Lane Dental, Ortega Family Dentistry, <span class="strike">your practice</span></div></td><td class="mark yes" aria-label="named in 1 of 2">1 of 2</td></tr>
+          <tr><td><div class="q">Who does dental implants in Brandon?</div><div class="named">Named: Harbor Lane Dental, Mesa Implant Center</div></td><td class="mark no" aria-label="named in 0 of 2">0 of 2</td></tr>
+          <tr><td><div class="q">A dentist who's good with nervous patients?</div><div class="named">Named: Ortega Family Dentistry</div></td><td class="mark no" aria-label="named in 0 of 2">0 of 2</td></tr>
+          <tr><td><div class="q">Who can see me today for a broken tooth?</div><div class="named">Named: Mesa Implant Center, Harbor Lane Dental</div></td><td class="mark no" aria-label="named in 0 of 2">0 of 2</td></tr>
+          <tr><td><div class="q">Which dentist does clear aligners?</div><div class="named">Named: Harbor Lane Dental, Ortega Family Dentistry</div></td><td class="mark no" aria-label="named in 0 of 2">0 of 2</td></tr>
+          <tr><td><div class="q">A dentist with fair prices?</div><div class="named">Named: Ortega Family Dentistry</div></td><td class="mark no" aria-label="named in 0 of 2">0 of 2</td></tr>
         </tbody>
         <tfoot><tr><td>Named in</td><td class="mark" style="font-size:16px">1 of 12 answers</td></tr></tfoot>
       </table>
-      <figcaption class="caption">Example with made-up firms: six questions, each asked twice, so 12 answers. Your report shows every question, every firm the AI named, and the websites it got its answer from.</figcaption>
+      <figcaption class="caption">Example with made-up businesses. Your report shows every question, everyone the AI named, and the websites it got its answer from.</figcaption>
     </figure>
   </div>
 
   <section class="block" id="how">
     <h2>How the check works</h2>
     <div class="steps">
-      <div><h3>We ask what your prospects ask</h3><p>Six plain questions — best CPA in town, small-business taxes, self-employed returns, an IRS letter — put to an AI assistant that searches the web live. Each one twice, because AI answers change from one ask to the next.</p></div>
-      <div><h3>We record who it names</h3><p>For every answer you see whether you were named, which firms were named instead, and which websites the assistant trusted to decide.</p></div>
-      <div><h3>We show you what to fix</h3><p>Five specific changes based on what the answers relied on: the directories, the pages and the wording that got your competitors named.</p></div>
+      <div><h3>We ask what your customers ask</h3><p>Six plain questions for your kind of business and your town, put to an AI assistant that searches the web live. Each one twice, because AI answers change from one ask to the next.</p></div>
+      <div><h3>We record who it names</h3><p>For every answer you see whether you were named, who was named instead, and which websites the assistant used to decide.</p></div>
+      <div><h3>We show you what to fix</h3><p>Five specific changes based on what the answers relied on: your pages, your profiles and your listings.</p></div>
     </div>
-    <p class="muted small" style="margin-top:18px">Want to try it by hand first? Read <a href="blog/does-chatgpt-recommend-your-cpa-firm/">Does ChatGPT recommend your CPA firm? How to check in 10 minutes</a>.</p>
   </section>
 
   <section class="block" id="price">
-    <h2>Get named, with a guarantee</h2>
-    <p class="muted" style="max-width:40em">The check is free. If you want the fix written for you, it's one payment, no subscription.</p>
-    <div class="price">
-      <div>
+    <h2>Two ways to fix it</h2>
+    <div class="offers">
+      <div class="offer">
+        <h3>Fix pack</h3>
         <div class="amt">$297 <small>one time</small></div>
         <ul>
-          <li>Your fix pack within one business day of payment (usually within minutes): an About section, Google Business Profile description, eight FAQ answers written for AI questions, and schema markup</li>
-          <li>A ready-to-forward brief for whoever runs your website, so nobody at your firm has to do the technical part</li>
-          <li>A re-check at 45 days: we rerun the same 6 questions, twice each. If you're named in the same number of answers or fewer, you get the full $297 back.</li>
+          <li>The page AI couldn't find, rewritten</li>
+          <li>Google Business Profile text and listing corrections</li>
+          <li>Eight customer questions answered, plus a brief for your web person</li>
+          <li>Delivered within one business day</li>
         </ul>
+        <p class="small">We ask the same questions again on day 45. If you aren't named in more answers, you get the $297 back.</p>
       </div>
-      <a class="btn" href="#check">Start with the free check</a>
+      <div class="offer">
+        <h3>Done for you</h3>
+        <div class="amt">$1,997 <small>one time</small></div>
+        <ul>
+          <li>Up to four pages written and put on your site</li>
+          <li>Google Business Profile cleaned up, up to 10 listings corrected</li>
+          <li>Review requests set up for all your customers</li>
+          <li>Everything in the fix pack, including the day-45 check</li>
+        </ul>
+        <p class="small">You approve the wording. If the agreed work isn't live 10 business days after we get access, you get your money back.</p>
+      </div>
     </div>
+    <p style="margin-top:22px"><a class="btn" href="#check">Start with the free check</a></p>
+  </section>
+
+  <section class="block" id="questions">
+    <h2>Fair questions</h2>
+    <details class="ans"><summary>Can you guarantee AI will recommend me?</summary><div class="body">No, and be careful with anyone who does. We guarantee the work and a second check on day 45, and the $297 comes back if you aren't named in more answers.</div></details>
+    <details class="ans"><summary>Which AI do you check?</summary><div class="body">Claude, with live web search. Other assistants may answer differently. The fixes are to your own pages, profiles and listings, which any assistant that searches the web can read.</div></details>
+    <details class="ans"><summary>I already pay someone for SEO.</summary><div class="body">Good. Send them the free report and ask what they'd change. If they have it covered, you don't need us.</div></details>
+    <details class="ans"><summary>Can I do it myself?</summary><div class="body">Yes. All five fixes are in the free report. The $297 pack saves you the writing.</div></details>
   </section>
 
   <footer class="bottom">
-    <p>How we check: answers come from Claude, an AI assistant, using live web search at the moment you run the check. Each question is asked twice. AI answers vary between asks and between assistants, so treat one check as a snapshot, not a ranking. We don't contact anyone on your behalf.</p>
+    <p>How we check: answers come from Claude, an AI assistant, using live web search at the moment you run the check. Each question is asked twice. AI answers vary between asks and between assistants, so treat one check as a snapshot, not a ranking. We record when a report is opened so we know it arrived.</p>
     <p>Cited is made by LLCreativity LLC · 11185 Egeria Dr, Odessa, FL 33556 · <a href="mailto:salman@llcreativityllc.com">salman@llcreativityllc.com</a></p>
   </footer>
 </div>
 <script src="app.js"></script>
-<script>wireCheckForm("cpa");</script>
+<script>wireCheckForm();</script>
 </body>
 </html>

@@ -138,3 +138,16 @@ details.ans .src{font-size:13.5px;margin-top:8px}
 .guides{list-style:none;padding:0}
 .guides li{border-bottom:1px solid var(--rule-soft);padding:16px 0}
 .guides a{font-weight:700;font-size:19px}
+
+/* Two offers, side by side */
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.offer{background:var(--sheet);border:1.5px solid var(--ink);padding:24px;color:var(--ink);display:flex;flex-direction:column}
+.offer .amt{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:6px 0}
+.offer .amt small{font-size:15px;font-weight:400;color:var(--graphite);letter-spacing:0}
+.offer ul{margin:8px 0 14px;padding-left:20px;color:var(--graphite)}
+.offer li{margin:4px 0}
+.offer .btn{margin-top:auto;align-self:flex-start}
+.offer .small{color:var(--graphite)}
+.gapline{font-size:19px;margin:0 0 6px}
+.gapcta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:18px}
+@media (max-width:860px){.offers{grid-template-columns:1fr}}
