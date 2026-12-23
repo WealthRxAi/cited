@@ -124,7 +124,7 @@ function report(a) {
     h("div", { class: "rep-head" },
       h("p", { class: "muted small" }, `${a.parent_id ? "45-day re-check" : "AI visibility check"} for ${a.firm_name}, ${a.city}, ${a.state} — ${when}`),
       h("p", { class: "score" }, `Named in ${r.mentioned ?? 0} `, h("span", { class: "of" }, `of ${r.asked ?? 0} answers`)),
-      top.length ? h("p", { class: "gapline" }, top.map((c, i) => [i ? " " : "", h("b", {}, c.name), ` came up in ${c.times_named}.`])) : null,
+      top.length ? h("p", { class: "gapline" }, top.flatMap((c, i) => [i ? " " : "", h("b", {}, c.name), ` came up in ${c.times_named}.`])) : null,
       r.headline ? h("p", { class: "lede" }, r.headline) : null,
       selling ? h("div", { class: "gapcta" }, h("a", { class: "btn", href: "#fix", onclick: () => track("cta_click", "top") }, `Fix this for ${price}`), h("span", { class: "muted small" }, "Refunded if you aren't named in more answers on day 45")) : null),
     h("div", { class: "cols2" },
