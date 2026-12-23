@@ -1,0 +1,18 @@
+# Cited
+
+> Cited checks whether AI assistants recommend a local business. It asks AI (Claude, with live web search) the six questions that business's customers ask, twice each, and shows whether the business was named, who was named instead, and which websites the answers relied on. The check is free. A $297 fix pack writes the About section, Google Business Profile description, FAQ answers and schema markup. Made by LLCreativity LLC, Odessa, Florida.
+
+## Start here
+
+- [Free AI visibility check for any local business](https://cited.llcreativityllc.com/): request the check and see the two paid offers
+- [For jewelry stores](https://cited.llcreativityllc.com/jewelers.html)
+
+## Guides
+
+- [How AI assistants decide which local business to recommend](https://cited.llcreativityllc.com/blog/how-ai-assistants-pick-a-local-business/): what an assistant reads before naming two or three businesses, and six fixes in order
+- [Does ChatGPT recommend your jewelry store?](https://cited.llcreativityllc.com/blog/does-chatgpt-recommend-your-jewelry-store/)
+- [All guides](https://cited.llcreativityllc.com/blog/)
+
+## Contact
+
+- salman@llcreativityllc.com
