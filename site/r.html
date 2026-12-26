@@ -35,10 +35,10 @@ const money = (c) => "$" + Math.round(c / 100).toLocaleString("en-US");
 function waiting(a) {
   const secs = Math.round((Date.now() - t0) / 1000);
   const on = Math.min(5, Math.floor(secs / 10));
-  const list = (QUESTION_SETS[a.vertical] || QUESTION_SETS.cpa)(`${a.city}, ${a.state}`);
+  const list = a.queries || (QUESTION_SETS[a.vertical] ? QUESTION_SETS[a.vertical](`${a.city}, ${a.state}`) : ["Writing the questions your customers ask…"]);
   show(h("div", { class: "waiting" },
     h("h2", {}, `Checking ${a.firm_name}`),
-    h("p", { class: "muted" }, "An AI assistant is answering these questions with live web search, each one twice. This usually takes about a minute; keep this page open."),
+    h("p", { class: "muted" }, "An AI assistant is answering these questions with live web search. This usually takes about a minute; keep this page open."),
     h("ol", {}, list.map((q, i) => h("li", { class: i === on ? "on" : null }, q)))));
 }
 
@@ -52,6 +52,9 @@ function fixpack(fp) {
   return h("section", { class: "block pack" },
     h("h2", {}, "Your fix pack"),
     h("p", { class: "muted" }, "Anything in [BRACKETS] is a fact only you know; fill it in before you publish. In 45 days we'll re-run your check and email you the before and after."),
+    fp.first_three ? [h("h3", {}, "Do these three first"), h("ol", {}, fp.first_three.map((x) => h("li", {}, h("b", {}, x.title), x.minutes ? ` (about ${x.minutes} minutes). ` : ". ", x.steps)))] : null,
+    fp.page_rewrite ? [h("h3", {}, `New page for "${fp.page_rewrite.question}"`), copyBox(`Page title: ${fp.page_rewrite.title_tag}\nMeta description: ${fp.page_rewrite.meta}\n\n${fp.page_rewrite.h1}\n\n${fp.page_rewrite.body}`)] : null,
+    fp.review_request ? [h("h3", {}, "Review request to send every customer"), copyBox(fp.review_request)] : null,
     fp.vendor_brief ? [h("h3", {}, "Brief to forward to whoever runs your website"), copyBox(fp.vendor_brief)] : null,
     h("h3", {}, "About section for your website"), copyBox(fp.about || ""),
     h("h3", {}, "Google Business Profile description"), copyBox(fp.gbp_description || ""),
@@ -66,7 +69,7 @@ function fixpack(fp) {
 
 function report(a) {
   const r = a.result || {};
-  const v = a.vertical || "cpa";
+  const v = a.vertical || "local";
   const per = r.per_question || [];
   const answers = a.answers || [];
   const qsList = a.queries || [];
@@ -87,17 +90,32 @@ function report(a) {
   });
 
   const ledger = h("div", { class: "ledger" }, h("table", {},
-    h("thead", {}, h("tr", {}, h("th", {}, `What a ${CUSTOMER[v]} asked`), h("th", {}, a.firm_name))),
+    h("thead", {}, h("tr", {}, h("th", {}, `What a ${r.customer || CUSTOMER[v]} asked`), h("th", {}, a.firm_name))),
     h("tbody", {}, rows),
     h("tfoot", {}, h("tr", {}, h("td", {}, "Named in"), h("td", { class: "mark", style: "font-size:16px" }, `${r.mentioned ?? 0} of ${r.asked ?? qsList.length}`)))),
     h("div", { class: "caption" }, a.website ? `Your website was used as a source in ${r.cited_as_source ?? 0} of ${r.asked ?? 0} answers.` : `Add your website to a new check to see whether the AI uses your own site as a source.`));
 
   const price = money(a.price_cents || 29700);
-  const cta = a.paid || a.parent_id ? null : h("div", { class: "cta" },
-    h("h2", {}, "Want us to write the fix?"),
-    h("p", {}, `${price}, one time. You get the fix pack today: an About section, Google Business Profile description, eight FAQ answers written for AI questions, schema markup, and a brief you can forward to whoever runs your website. We re-run this check 45 days later; if you aren't named more often, you get a full refund.`),
-    h("button", { class: "btn", type: "button", onclick: checkout }, `Get the fix pack for ${price}`),
-    h("p", { class: "status", id: "paystatus", style: "margin-top:12px" }));
+  const selling = !a.paid && !a.parent_id;
+  const chains = new Set((r.chains || []).map((x) => String(x).toLowerCase()));
+  const top = (r.competitors || []).filter((c) => !chains.has(c.name.toLowerCase())).slice(0, 2);
+  const status = () => h("p", { class: "status", id: "paystatus", "aria-live": "polite", style: "margin-top:12px" });
+  const cta = !selling ? null : h("div", { id: "fix", style: "margin-top:28px" },
+    h("h2", {}, "Do it yourself, or have it done"),
+    h("div", { class: "offers" },
+      h("div", { class: "offer" }, h("h3", {}, "Fix pack"), h("div", { class: "amt" }, price, h("small", {}, " one time")),
+        h("ul", {}, ["The page AI couldn't find, rewritten", "Google Business Profile text and listing corrections", "Eight customer questions answered, plus a brief for your web person", "Delivered within one business day"].map((t) => h("li", {}, t))),
+        h("p", { class: "small" }, `We ask the same questions again on day 45. If you aren't named in more answers, you get the ${price} back.`),
+        h("button", { class: "btn", type: "button", onclick: () => checkout("pack") }, `Get the fix pack for ${price}`)),
+      h("div", { class: "offer" }, h("h3", {}, "Done for you"), h("div", { class: "amt" }, money(a.sprint_cents), h("small", {}, " one time")),
+        h("ul", {}, ["Up to four pages written and put on your site", "Google profile cleaned up, up to 10 listings corrected", "Review requests set up for all your customers", "Everything in the fix pack"].map((t) => h("li", {}, t))),
+        h("p", { class: "small" }, "You approve the wording. If the agreed work isn't live 10 business days after we get access, you get your money back."),
+        h("button", { class: "btn", type: "button", onclick: () => checkout("sprint") }, `Have it done for ${money(a.sprint_cents)}`))),
+    status());
+  const upgrade = a.paid && a.offer !== "sprint" && !a.parent_id ? h("div", { class: "cta" },
+    h("h2", {}, "Want us to do all of this for you?"),
+    h("p", {}, "We put the pages on your site, clean up your Google profile, correct up to 10 listings and set up review requests. You approve the wording. 10 business days from access. What you paid for the pack counts toward it for 14 days."),
+    h("button", { class: "btn", type: "button", onclick: () => checkout("sprint") }, `Have it done for ${money(a.sprint_cents)}`), status()) : null;
 
   // Group the full answers by question.
   const byQ = qsList.map((q, i) => ({ q, items: answers.filter((x, j) => (x.qi ?? j) === i) }));
@@ -106,7 +124,9 @@ function report(a) {
     h("div", { class: "rep-head" },
       h("p", { class: "muted small" }, `${a.parent_id ? "45-day re-check" : "AI visibility check"} for ${a.firm_name}, ${a.city}, ${a.state} — ${when}`),
       h("p", { class: "score" }, `Named in ${r.mentioned ?? 0} `, h("span", { class: "of" }, `of ${r.asked ?? 0} answers`)),
-      r.headline ? h("p", { class: "lede" }, r.headline) : null),
+      top.length ? h("p", { class: "gapline" }, top.flatMap((c, i) => [i ? " " : "", h("b", {}, c.name), ` came up in ${c.times_named}.`])) : null,
+      r.headline ? h("p", { class: "lede" }, r.headline) : null,
+      selling ? h("div", { class: "gapcta" }, h("a", { class: "btn", href: "#fix", onclick: () => track("cta_click", "top") }, `Fix this for ${price}`), h("span", { class: "muted small" }, "Refunded if you aren't named in more answers on day 45")) : null),
     h("div", { class: "cols2" },
       h("div", {}, ledger),
       h("div", {},
@@ -117,7 +137,7 @@ function report(a) {
     h("section", { class: "block", style: "margin-top:48px" },
       h("h2", {}, "What would get you named"),
       (r.fixes || []).map((f) => h("div", { class: "fix" }, h("h3", {}, f.title), h("p", {}, f.why), h("p", {}, f.how))),
-      cta),
+      cta, upgrade),
     a.paid ? fixpack(a.fixpack) : null,
     h("section", { class: "block" },
       h("h2", {}, "The full answers"),
@@ -129,10 +149,16 @@ function report(a) {
           x.sources && x.sources.length ? h("div", { class: "src" }, "Sources: ", x.sources.map((s, i) => [i ? ", " : "", h("a", { href: s.url, rel: "nofollow noopener", target: "_blank" }, s.title || s.url)])) : null))))));
 }
 
-async function checkout() {
+function track(kind, offer) { if (qs.get("preview")) return; api("/event", { method: "POST", body: JSON.stringify({ id, kind, offer }) }).catch(() => {}); }
+// Count a view only after 10 seconds on screen, so link scanners don't register.
+let seen = 0, viewed = false;
+setInterval(() => { if (viewed || !document.querySelector(".rep-head") || document.visibilityState !== "visible") return; if (++seen >= 10) { viewed = true; let back = false; try { back = !!localStorage.getItem("v" + id); localStorage.setItem("v" + id, "1"); } catch { /* private mode */ } track(back ? "return_view" : "report_view"); } }, 1000);
+
+async function checkout(offer) {
+  track("cta_click", offer);
   const st = document.getElementById("paystatus");
   st.className = "status"; st.textContent = "Opening secure checkout…";
-  try { const r = await api("/checkout", { method: "POST", body: JSON.stringify({ id }) }); if (r.url) location.href = r.url; else location.reload(); }
+  try { const r = await api("/checkout", { method: "POST", body: JSON.stringify({ id, offer }) }); if (r.url) location.href = r.url; else location.reload(); }
   catch (e) { st.textContent = e.message; st.className = "status err"; }
 }
 

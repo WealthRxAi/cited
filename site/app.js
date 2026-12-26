@@ -28,8 +28,7 @@ const QUESTION_SETS = {
     `Where should we buy wedding bands in ${c}?`,
   ],
 };
-const KIND_LABEL = { cpa: "firm", tax_prep: "office", jeweler: "store" };
-const CUSTOMER = { cpa: "client", tax_prep: "client", jeweler: "customer" };
+const CUSTOMER = { cpa: "client", tax_prep: "client", jeweler: "customer", local: "customer" };
 
 async function api(path, opts = {}) {
   const r = await fetch(API + path, { ...opts, headers: { "Content-Type": "application/json", ...(opts.headers || {}) } });
@@ -53,6 +52,8 @@ function h(tag, attrs, ...kids) {
 
 // Shared form handler for the landing pages.
 function wireCheckForm(defaultVertical) {
+  const type = new URLSearchParams(location.search).get("type"), cat = document.getElementById("category");
+  if (type && cat) cat.value = type.slice(0, 60);
   const sel = document.getElementById("state");
   for (const s of STATES) { const o = document.createElement("option"); o.value = o.textContent = s; if (s === "FL") o.selected = true; sel.appendChild(o); }
   const form = document.getElementById("check"), status = document.getElementById("status");
@@ -61,9 +62,11 @@ function wireCheckForm(defaultVertical) {
     status.className = "status";
     const fd = Object.fromEntries(new FormData(form));
     if (!fd.firm_name.trim() || !fd.city.trim() || !fd.state) { status.textContent = "Add your business name, city and state to run the check."; status.className = "status err"; return; }
+    if (cat && cat.value.trim().length < 3) { status.textContent = "Tell us what kind of business it is, for example dentist or plumber."; status.className = "status err"; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((fd.email || "").trim())) { status.textContent = "Add the email address the report should go to."; status.className = "status err"; return; }
     const btn = form.querySelector("button"); const label = btn.textContent; btn.disabled = true; btn.textContent = "Starting the check…";
     try {
-      const r = await api("/audit", { method: "POST", body: JSON.stringify({ vertical: defaultVertical, ...fd, source: new URLSearchParams(location.search).get("src") || "site" }) });
+      const r = await api("/audit", { method: "POST", body: JSON.stringify({ ...(defaultVertical ? { vertical: defaultVertical } : {}), ...fd, source: new URLSearchParams(location.search).get("src") || "site" }) });
       if (!r.id) throw new Error("No report was created. Try again.");
       location.href = "r.html?id=" + r.id;
     } catch (err) {
