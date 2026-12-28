@@ -495,27 +495,31 @@ export function composeSequence(p: Record<string, any>, a: Record<string, any>, 
   const others = gap.firms_named.filter((f) => !CHAINS.test(f) && !chains.has(f.toLowerCase())).slice(0, 3);
   const named = others.length > 1 ? others.slice(0, -1).join(", ") + " and " + others[others.length - 1] : (others[0] ?? rivals[0].name);
   const times = (k: number) => k === 1 ? "once" : `${k} times`;
-  const tally = `Across all ${n} answers, ${rivals[0].name} came up ${times(rivals[0].times_named)}${rivals[1] ? ` and ${rivals[1].name} ${times(rivals[1].times_named)}` : ""}. ${name} ${r.mentioned === 0 ? "didn't come up at all" : `came up ${times(r.mentioned)}`}.`;
+  const short = shortName(name);
+  const tally = `Across ${n} questions, ${rivals[0].name} came up ${times(rivals[0].times_named)}. ${short} ${r.mentioned === 0 ? "never did" : `came up ${times(r.mentioned)}`}.`;
+  const q = String(gap.q).trim();
   const mk = (touch: number, day: number, subject: string | null, ...paras: string[]): Touch => ({ touch, day, subject, body: [hi, ...paras, FOOTER].join("\n\n") });
+  // Subject says what we do first; every email stays well under 150 words.
   return { touches: [
-    mk(1, 0, r.mentioned === 0 ? `${rivals[0].name} came up. ${name} didn't` : `AI picked ${rivals[0].name} over ${name}`,
-      `I asked an AI assistant (Claude, with live web search) ${n === 6 ? "six" : n} questions someone in ${city} might ask when choosing ${an(type)}.`,
-      `When I asked "${gap.q}" it recommended ${named}. Not ${name}.`,
+    mk(1, 0, `Get ${short} recommended by AI`,
+      `I help local businesses get recommended when customers ask an AI assistant who to call.`,
+      `I asked Claude (with live web search): "${q}" It named ${named}. Not ${short}.`,
       tally,
-      `I saved every answer, plus the websites it used to decide. Want me to send it? It's free, and useful even if we never talk.`),
-    mk(2, 2, null, `Here's the report, so you don't have to ask for it: ${link}`,
-      `The part worth 30 seconds is "${gap.q}" You'll see who it named and why.`,
-      `Does that match who you'd call your real competition in ${city}?`),
-    mk(3, 5, null, `One fix from your report that you can do without me:`,
-      `${String(fix.title).replace(/[.\s]+$/, "")}. ${firstSentences(fix.how, 260)}`,
-      `The other four are here: ${link}`, `Is someone looking after your website, or is it you?`),
-    mk(4, 8, null, `If you'd like this handled, there are two ways.`,
-      `For $297 I send the rewritten page, Google profile text and listing corrections, ready to paste in. I ask the same questions again on day 45, and if you aren't named more often you get the $297 back.`,
-      `Or I do all of it for you in 10 business days for $1,997.`, `Both are on your report: ${link}`, `Which one fits better?`),
-    mk(5, 12, null, `Last note from me. Your report stays up at ${link}, and the free fixes in it work without buying anything.`,
-      `If someone else handles your website, feel free to forward it. If the timing is wrong, reply "later" and I'll check back in the spring.`),
+      `Want the free report? It shows every answer and what to fix.`),
+    mk(2, 2, null, `Here's your free report: ${link}`,
+      `Start with "${q}" to see who AI named and why.`),
+    mk(3, 5, null, `One fix you can do yourself: ${String(fix.title).replace(/[.\s]+$/, "")}. ${firstSentences(fix.how, 160)}`,
+      `Four more on your report: ${link}`),
+    mk(4, 8, null, `Want it done for you?`,
+      `$297: I send the rewritten page, Google profile text and listing fixes, ready to paste. I re-check on day 45. Not named more often? Full refund.`,
+      `$1,997: I do all of it in 10 business days.`,
+      `Both are on your report: ${link}`),
+    mk(5, 12, null, `Last note. Your report stays up at ${link} and the free fixes work without buying anything. Reply "later" and I'll check back in the spring.`),
   ] };
 }
+
+// "Summit Group Professional Landscaping, Inc." -> "Summit Group Professional Landscaping"
+export const shortName = (n: string) => { const s = String(n).replace(/,?\s+(inc\.?|llc\.?|l\.l\.c\.?|p\.?a\.?|pllc|p\.?c\.?|co\.|corp\.?|ltd\.?)$/i, "").replace(/,\s*$/, "").trim(); return s.includes(" ") ? s : n; };
 
 async function runProspectAudits(limit: number) {
   const running = (await sql`select count(*)::int as n from cited.audits where status in ('queued','running') and source = 'prospect'`)[0].n as number;
