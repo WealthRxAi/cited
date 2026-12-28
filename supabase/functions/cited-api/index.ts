@@ -548,6 +548,17 @@ async function draftProspects() {
     await sql`update cited.prospects set status = 'drafted', email_subject = ${e.touches[0].subject}, email_body = ${e.touches[0].body}, sequence = ${sql.json(e.touches as never)}, next_touch_at = now() where id = ${p.id}`;
     drafted++;
   }
+  // Emails already in flight keep what was sent; the unsent touches move to the current wording.
+  const live = await sql`select p.*, a.result from cited.prospects p join cited.audits a on a.id = p.audit_id
+    where p.status in ('drafted','sent') and p.touch < jsonb_array_length(p.sequence) and p.sequence->-1->>'body' like '%Last note from me.%' limit 40`;
+  for (const p of live) {
+    const e = composeSequence(p, { result: p.result, firm_name: p.firm_name, city: p.city, vertical: p.vertical, category: p.category }, `${appUrl}/r.html?id=${p.audit_id}`);
+    if ("skip" in e) continue;
+    const old = p.sequence as Touch[], k = p.touch as number;
+    const seq = e.touches.map((t, i) => (t.touch <= k && old[i] ? old[i] : t));
+    if (k === 0) await sql`update cited.prospects set email_subject = ${seq[0].subject}, email_body = ${seq[0].body}, sequence = ${sql.json(seq as never)} where id = ${p.id} and touch = 0`;
+    else await sql`update cited.prospects set sequence = ${sql.json(seq as never)} where id = ${p.id} and touch = ${k}`;
+  }
   return { drafted, skipped, failed };
 }
 
