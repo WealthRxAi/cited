@@ -19,7 +19,7 @@ import postgres from "npm:postgres@3.4.5";
 
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 3, idle_timeout: 20, connect_timeout: 10 });
 
-const MODEL = Deno.env.get("CITED_MODEL") ?? "claude-sonnet-5-5";
+const MODEL = Deno.env.get("CITED_MODEL") ?? "claude-sonnet-5-6";
 const ANTHROPIC_KEY = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
 const ANTHROPIC_WS = Deno.env.get("ANTHROPIC_WORKSPACE_ID") ?? "";
 const RESEND_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
